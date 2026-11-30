@@ -11,10 +11,16 @@ LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 USE ieee.std_logic_unsigned.ALL;
 
--- This is a template for a VHDL entity. It contains the basic structure of a VHDL entity and architecture,
--- including the library declarations, entity declaration, and architecture declaration.
--- @Param sig_in: input signal of type std_logic
--- @Output sig_out: output signal of type std_logic
+-- This file implements the application layer of the transmitter. It includes the debouncer, edge detector,
+-- counter, and segment decoder components. The application layer takes input from two buttons to change a
+-- 4-bit counter value, which is then displayed on a 7-segment display. The counter value is also sent to the
+-- data link layer for transmission.
+-- @Param rst_b: input signal of type std_logic; resets the application layer when low
+-- @Param btn_up: input signal of type std_logic; increments the counter when pressed
+-- @Param btn_down: input signal of type std_logic; decrements the counter when pressed
+-- @Output data: output signal of type std_logic_vector(3 DOWNTO 0); the current value of the counter
+-- @Output seg_out: output signal of type std_logic_vector(7 DOWNTO 0); the 7-segment display output
+-- @Output an_out: output signal of type std_logic_vector(7 DOWNTO 0); the anode control for the 7-segment display
 
 -- In en uitgangen
 ENTITY App_Layer IS
@@ -42,7 +48,7 @@ SIGNAL count_out:   std_logic_vector(3 DOWNTO 0);
 
 -- Components import
 COMPONENT debouncer
-	--GENERIC (N: NATURAL := 4);
+	GENERIC (N: NATURAL := 4);    -- lower N to 4 for testability only
 	PORT(
 		clk, EC:        IN  std_logic;
 		rst_b, sig_in:  IN  std_logic;
