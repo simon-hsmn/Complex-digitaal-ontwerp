@@ -10,10 +10,13 @@ LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 USE ieee.std_logic_unsigned.ALL;
 
--- This is a template for a VHDL entity. It contains the basic structure of a VHDL entity and architecture,
--- including the library declarations, entity declaration, and architecture declaration.
--- @Param sig_in: input signal of type std_logic
--- @Output sig_out: output signal of type std_logic
+-- This file implements the data link layer of the transmitter. It includes the sequence controller and
+-- data register components. The data link layer takes input from the application layer and generates
+-- serial data output with a preamble. The sequence controller manages the loading and shifting of data
+-- @Param rst_b: input signal of type std_logic; resets the data link layer when low
+-- @Param pn_start: input signal of type std_logic; starts the sequence when high
+-- @Param data: input signal of type std_logic_vector(3 DOWNTO 0); the (counter) data to be transmitted
+-- @Output sd_out: output signal of type std_logic; the serial data output (1-bit data stream)
 
 -- In en uitgangen
 ENTITY Data_Layer IS
