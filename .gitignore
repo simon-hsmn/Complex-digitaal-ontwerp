@@ -3,3 +3,6 @@
 
 # vhdl template
 templates/
+
+# Vivado project files
+Transmitter.*
