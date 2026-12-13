@@ -10,14 +10,19 @@ LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 USE ieee.std_logic_unsigned.ALL;
 
--- This file implements the data link layer of the transmitter. It includes the sequence controller and
--- data register components. The data link layer takes input from the application layer and generates
--- serial data output with a preamble. The sequence controller manages the loading and shifting of data
--- @Param rst_b:        input signal of type std_logic; resets the data link layer when low
--- @Param sd_in:        input signal of type std_logic; the serial data input (1-bit data stream)
--- @Param pn_sel:       input signal of type std_logic_vector(1 DOWNTO 0); selects the PN sequence to be used for spreading
--- @Output pn_start:    output signal of type std_logic; starts the PN sequence generator when high
--- @Output sdo_spread:  output signal of type std_logic; the serial data output (1-bit data stream)
+-- This file is the top level of the transmitter (Nexys 4 DDR board). It connects the clock divider with the
+-- three layers of the transmitter:
+--  * application layer: two buttons change a 4-bit value that is shown on the 7-segment display
+--  * data link layer:   puts the 4-bit value behind a 7-bit preamble (0111110) and sends it serially
+--  * access layer:      spreads every bit with the selected PN code (DSSS) and sends the chips to the antenna
+-- @Param EC:           input signal to slow down the clock, important for correct synchronization
+-- @Param rst_b:        input signal of type std_logic; resets the transmitter when low
+-- @Param btn_up:       input signal of type std_logic; increments the value when the button is released
+-- @Param btn_down:     input signal of type std_logic; decrements the value when the button is released
+-- @Param pn_sel:       input signal of type std_logic_vector(1 DOWNTO 0); selects the PN code (00 = no spreading)
+-- @Output sdo_spread:  output signal of type std_logic; the spread serial data output to the antenna
+-- @Output seg_out:     output signal of type std_logic_vector(7 DOWNTO 0); the 7-segment display output (active low)
+-- @Output an_out:      output signal of type std_logic_vector(7 DOWNTO 0); the anodes of the 7-segment display (active low)
 
 -- In en uitgangen
 ENTITY Transmitter IS
