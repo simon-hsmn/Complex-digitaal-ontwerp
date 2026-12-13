@@ -18,7 +18,7 @@ USE ieee.std_logic_unsigned.ALL;
 
 -- In en uitgangen
 ENTITY Transmit_clk_div IS
-GENERIC (N:     natural := 14);
+GENERIC (N:     natural := 4);
 PORT(
 	clk:        IN  std_logic;
     rst_b:      IN  std_logic;
