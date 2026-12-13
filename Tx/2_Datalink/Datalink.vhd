@@ -12,9 +12,10 @@ USE ieee.std_logic_unsigned.ALL;
 
 -- This file implements the data link layer of the transmitter. It includes the sequence controller and
 -- data register components. The data link layer takes input from the application layer and generates
--- serial data output with a preamble. The sequence controller manages the loading and shifting of data
+-- serial data output with a preamble. The sequence controller manages the loading and shifting of data,
+-- one bit per PN period of the access layer.
 -- @Param rst_b: input signal of type std_logic; resets the data link layer when low
--- @Param pn_start: input signal of type std_logic; starts the sequence when high
+-- @Param pn_start: input signal of type std_logic; high at the end of every PN period (next bit)
 -- @Param data: input signal of type std_logic_vector(3 DOWNTO 0); the (counter) data to be transmitted
 -- @Output sd_out: output signal of type std_logic; the serial data output (1-bit data stream)
 

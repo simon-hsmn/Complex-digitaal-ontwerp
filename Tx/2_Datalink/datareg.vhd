@@ -13,10 +13,12 @@ USE ieee.std_logic_unsigned.ALL;
 -- The data register is an 11-bit register that stores the 4-bit data with a 7-bit preamble. It loads the data
 -- at the 'load' signal and shifts all bits as serial data output at the 'shift' signal.
 -- The preamble is fixed to 0111110, and the data is provided by the application layer.
+-- The MSB is sent first, so the bit order on the output is: 0,1,1,1,1,1,0,d3,d2,d1,d0.
 -- @Param rst_b: input signal of type std_logic; resets the register when low
--- @Param load: input signal of type std_logic
--- @Param shift: input signal of type std_logic
--- @Output sig_out: output signal of type std_logic
+-- @Param ld:    input signal of type std_logic; loads the preamble and the data into the register
+-- @Param sh:    input signal of type std_logic; shifts the register one position to the left (MSB out)
+-- @Param data:  input signal of type std_logic_vector(3 DOWNTO 0); the data of the application layer
+-- @Output sdo:  output signal of type std_logic; the serial data output (MSB of the register)
 
 -- In en uitgangen
 ENTITY datareg IS
@@ -45,9 +47,9 @@ BEGIN
                 regi <= (others => '0');
             ELSE
                 IF ld = '1' THEN
-                    regi <= "0111110" & data; -- Load preamble (0111110) and data (0000)
+                    regi <= "0111110" & data; -- Load preamble (0111110) and data (4 bits)
                 ELSIF sh = '1' THEN
-                    regi <= regi(9 DOWNTO 0) & '0'; -- Shift the bits to the right
+                    regi <= regi(9 DOWNTO 0) & '0'; -- Shift the bits to the left (next bit becomes the MSB)
                 END IF;
             END IF;
         END IF;
