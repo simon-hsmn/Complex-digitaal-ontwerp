@@ -93,21 +93,23 @@ BEGIN
 	WAIT FOR delay;
 
     --reset for 5 clock cycles
-    testvector("100");
+    testvector("000");
     WAIT FOR period*4;
 
 -- change testvector values to test the entity
-	testvector("010");
+	testvector("011");
 	WAIT FOR period*20;
-	testvector("000");
+	testvector("001");
 	WAIT FOR period*8;
-    testvector("010");	
+    testvector("101");	
 	WAIT FOR period*20;
-    testvector("000");
-    WAIT FOR period*10;
     testvector("001");
-    WAIT FOR period*20;
+	WAIT FOR period;
+	testvector("011");
+    WAIT FOR period*10;
     testvector("000");
+    WAIT FOR period*2;
+    testvector("001");
     WAIT FOR period*3;
 
 -- end testvector section
