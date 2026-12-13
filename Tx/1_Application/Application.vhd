@@ -16,11 +16,11 @@ USE ieee.std_logic_unsigned.ALL;
 -- 4-bit counter value, which is then displayed on a 7-segment display. The counter value is also sent to the
 -- data link layer for transmission.
 -- @Param rst_b: input signal of type std_logic; resets the application layer when low
--- @Param btn_up: input signal of type std_logic; increments the counter when pressed
--- @Param btn_down: input signal of type std_logic; decrements the counter when pressed
+-- @Param btn_up: input signal of type std_logic; increments the counter when the button is released
+-- @Param btn_down: input signal of type std_logic; decrements the counter when the button is released
 -- @Output data: output signal of type std_logic_vector(3 DOWNTO 0); the current value of the counter
 -- @Output seg_out: output signal of type std_logic_vector(7 DOWNTO 0); the 7-segment display output
--- @Output an_out: output signal of type std_logic_vector(7 DOWNTO 0); the anode control for the 7-segment display
+-- @Output an_out: output signal of type std_logic_vector(7 DOWNTO 0); the anode control for the 7-segment display (active low)
 
 -- In en uitgangen
 ENTITY App_Layer IS
@@ -116,7 +116,7 @@ edge_detector_up : edge_det
         sig         => deb_up,
         edge        => edge_up);
 
-edge_detector_down : edge_det
+edge_detector_dwn : edge_det
     PORT MAP(
         clk         => clk,
         EC          => EC,
@@ -129,8 +129,8 @@ data_counter : counter
         clk         => clk,
         EC          => EC,
         rst_b       => rst_b,
-        ud          => edge_up,
-        ce          => edge_down,
+        ud          => ud,
+        ce          => ce,
         count_out   => count_out,
         divN        => open);
 
@@ -148,7 +148,7 @@ BEGIN
     ELSIF (edge_down = '1') THEN
         ud <= '0'; ce <= '1';
     ELSE
-        ce <= '0'; -- No change in count
+        ud <= '0'; ce <= '0'; -- No change in count
     END IF;
 END PROCESS up_down_logic;
 

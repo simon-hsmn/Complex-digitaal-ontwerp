@@ -55,7 +55,7 @@ BEGIN
     END PROCESS seq;
 
     -- Process 2: combinational logic
-    comb: PROCESS(p_count, ce, ud)
+    comb: PROCESS(p_count, prev_count, ce, ud)
     BEGIN
     IF ce = '1' THEN
         IF ud = '1' THEN

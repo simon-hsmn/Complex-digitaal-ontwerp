@@ -11,6 +11,12 @@ LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 USE ieee.std_logic_unsigned.ALL;
 
+-- The edge detector is a Moore state machine that generates a pulse of one clock enable period on a falling
+-- edge of the input signal (when the button is released).
+-- @Param rst_b:  input signal of type std_logic; resets the state machine when low
+-- @Param sig:    input signal of type std_logic; the (debounced) signal to check for a falling edge
+-- @Output edge:  output signal of type std_logic; high for one clock enable period after a falling edge
+
 -- In en uitgangen
 ENTITY edge_det IS
 PORT(
