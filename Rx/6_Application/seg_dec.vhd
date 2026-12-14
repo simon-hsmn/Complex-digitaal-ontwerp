@@ -12,10 +12,10 @@ USE ieee.std_logic_1164.ALL;
 USE ieee.std_logic_unsigned.ALL;
 
 -- The segment decoder translates a 4-bit binary input into the corresponding 7-segment display output.
--- 
+-- (Same decoder as the transmitter, the entity is called seg_deco in the receiver.)
 -- @Param dec_in: 4-bit input signal
 -- @Output disp: active-low 8-bit output signal with 7-segment data
--- @Output an: active-high 8-bit output signal to control the anodes of the 7-segment display
+-- @Output an: active-low 8-bit output signal to control the anodes of the 7-segment display (only digit 0 on)
 
 -- In en uitgangen
 ENTITY seg_deco IS
