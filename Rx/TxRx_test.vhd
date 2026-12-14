@@ -59,11 +59,14 @@ ARCHITECTURE structural OF Tx_Rx_test IS
  
     CONSTANT period:	    time := 100 ns;
 	CONSTANT delay:		    time :=  10 ns;
-    CONSTANT div_tx:        natural := 64;                  -- EC_tx every 64 clock cycles (16384 on the board)
-    CONSTANT div_rx:        natural := 4;                   -- EC_rx every  4 clock cycles (1024 on the board)
+
+	SIGNAL   end_of_sim:	boolean := false;
+
+-- Clock division for simulation (div_tx = 16 * div_rx)
+    CONSTANT div_tx:        natural := 64;                  -- EC_tx every 64 clock cycles (2^14 on the board)
+    CONSTANT div_rx:        natural := 4;                   -- EC_rx every  4 clock cycles (2^10 on the board)
     CONSTANT frame_time:    time := 11 * 31 * div_tx * period;   -- one frame of the transmitter
     CONSTANT air_delay:     time := 777 ns;                 -- delay between the two antennas
-	SIGNAL   end_of_sim:	boolean := false;
 
 -- Interconnection (signals - ports)
     SIGNAL clk:		        std_logic;

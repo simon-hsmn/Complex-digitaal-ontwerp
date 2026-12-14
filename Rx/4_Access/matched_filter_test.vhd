@@ -39,9 +39,11 @@ ARCHITECTURE structural OF matched_filter_test IS
  
     CONSTANT period:	    time := 100 ns;
 	CONSTANT delay:		    time :=  10 ns;
-    CONSTANT ml1_code:      std_logic_vector(30 DOWNTO 0) := "1000010101110110001111100110100";    -- first chip on the left
-    CONSTANT random:        std_logic_vector(9 DOWNTO 0)  := "1101001110";
+    
 	SIGNAL   end_of_sim:	boolean := false;
+
+    CONSTANT ml1_code:      std_logic_vector(30 DOWNTO 0) := "1000010101110110001111100110100";
+    CONSTANT random:        std_logic_vector(9 DOWNTO 0)  := "1101001110";
 
 -- Interconnection (signals - ports)
     SIGNAL clk:		        std_logic;
@@ -109,13 +111,16 @@ BEGIN
     -- part 2: bit '0' = PN code ml1
     FOR i IN 30 DOWNTO 0 LOOP send_chip(ml1_code(i)); END LOOP;
     -- expected: seq_det is high (last chip of the PN code)
+
     -- part 3: bit '1' = inverted PN code ml1
     FOR i IN 30 DOWNTO 0 LOOP send_chip(NOT ml1_code(i)); END LOOP;
     -- expected: seq_det is high (last chip of the inverted PN code)
+
     -- part 4: other PN code selected (gold), send ml1 again
     pn_sel <= "11";
     FOR i IN 30 DOWNTO 0 LOOP send_chip(ml1_code(i)); END LOOP;
     -- expected: seq_det stays low (wrong PN code)
+
     testvector("001");
     WAIT FOR period*4;
 
