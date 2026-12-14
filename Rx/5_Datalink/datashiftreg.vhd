@@ -2,7 +2,8 @@
 --| Simon Huijsman	|--
 --| 23/11/2026		|--
 -----------------------
---#  DATA REGISTER  #--
+--#   DATA SHIFT    #--
+--#    REGISTER     #--
 -----------------------
 
 -- Library
@@ -10,13 +11,13 @@ LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 USE ieee.std_logic_unsigned.ALL;
 
--- The data register is an 11-bit register that stores the 4-bit data with a 7-bit preamble. It loads the data
--- at the 'load' signal and shifts all bits as serial data output at the 'shift' signal.
--- The preamble is fixed to 0111110, and the data is provided by the application layer.
--- @Param rst_b: input signal of type std_logic; resets the register when low
--- @Param load: input signal of type std_logic
--- @Param shift: input signal of type std_logic
--- @Output sig_out: output signal of type std_logic
+-- The data shift register is an 11-bit serial-in parallel-out register. Every received data bit is shifted in
+-- at the LSB when bit_sample is high. The transmitter sends the MSB first, so after a full frame the register
+-- contains the 7-bit preamble (0111110) in bits 10..4 followed by the 4-bit data in bits 3..0.
+-- @Param rst_b:      input signal of type std_logic; resets the register when low
+-- @Param bit_sample: input signal of type std_logic; shifts the new data bit in when high
+-- @Param databit:    input signal of type std_logic; the received data bit of the access layer
+-- @Output data:      output signal of type std_logic_vector(10 DOWNTO 0); the last 11 received bits
 
 -- In en uitgangen
 ENTITY datashiftreg IS
@@ -45,8 +46,6 @@ BEGIN
             ELSE
                 IF bit_sample = '1' THEN
                     regi <= regi(9 DOWNTO 0) & databit; -- Shift left: newest bit enters at LSB (bit 0)
-                    -- regi should contain the preamble followed by the 4-bit data after shifting
-                    -- and loading the databit 11 times (7 bits for preamble "0111110" + 4 bits for data)
                 END IF;
             END IF;
         END IF;
