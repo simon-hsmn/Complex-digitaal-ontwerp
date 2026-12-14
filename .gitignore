@@ -18,3 +18,7 @@ Rx/build/
 .Xil/
 scripts/
 System/
+
+# Lab submission folder and zip-file
+SimonHuijsman_submit/
+SimonHuijsman_submit.zip
