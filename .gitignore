@@ -6,3 +6,15 @@ templates/
 
 # Vivado project files
 Transmitter.*
+
+# Vivado project files receiver
+Receiver.*
+
+# simulation and build output (scripts)
+sim_work/
+scripts/logs/
+Tx/build/
+Rx/build/
+.Xil/
+scripts/
+System/
