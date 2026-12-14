@@ -18,7 +18,7 @@ USE ieee.std_logic_unsigned.ALL;
 
 -- In en uitgangen
 ENTITY Transmit_clk_div IS
-GENERIC (N:     natural := 4);
+GENERIC (N:     natural := 14);
 PORT(
 	clk:        IN  std_logic;
     rst_b:      IN  std_logic;
@@ -26,8 +26,8 @@ PORT(
     btn_down:   IN  std_logic;
     pn_sel:     IN  std_logic_vector(1 DOWNTO 0);
 	sdo_spread:	OUT std_logic;
-    seg_out:    OUT std_logic_vector(7 DOWNTO 0);
-    an_out:     OUT std_logic_vector(7 DOWNTO 0)
+    seg_out:    OUT std_logic_vector(7 DOWNTO 0)
+    --an_out:     OUT std_logic_vector(7 DOWNTO 0)
 	);
 END;
 
@@ -64,7 +64,7 @@ Trans_data: Transmitter
         pn_sel      => pn_sel,
         sdo_spread  => sdo_spread,
         seg_out     => seg_out,
-        an_out      => an_out
+        an_out      => OPEN
     );
 
 -- Two process method (sequential and combinational)
